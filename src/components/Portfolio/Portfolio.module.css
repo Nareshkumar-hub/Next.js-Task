@@ -1,0 +1,252 @@
+.portfolio {
+  position: relative;
+  padding: 100px 0;
+  background-color: hsl(var(--bg-hsl));
+  transition: background-color var(--transition-normal);
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* Header Styling */
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: hsl(var(--primary-hsl));
+}
+
+.title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: hsl(var(--text-primary-hsl));
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: hsl(var(--text-secondary-hsl));
+  line-height: 1.6;
+}
+
+/* Filter Controls */
+.filterList {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 3.5rem;
+  background: hsla(var(--border-hsl), 0.2);
+  border: 1px solid hsla(var(--border-hsl), 0.4);
+  padding: 0.35rem;
+  border-radius: 30px;
+}
+
+.filterBtn {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 1.5rem;
+  border-radius: 20px;
+  color: hsl(var(--text-secondary-hsl));
+  transition: all var(--transition-fast);
+}
+
+.filterBtn:hover {
+  color: hsl(var(--text-primary-hsl));
+}
+
+.activeFilter {
+  background: linear-gradient(135deg, hsl(var(--primary-hsl)) 0%, hsl(var(--accent-hsl)) 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+/* Portfolio Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  width: 100%;
+}
+
+/* Portfolio Card */
+.card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: hsl(var(--surface-hsl));
+  border: 1px solid hsla(var(--border-hsl), 0.5);
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Wrapper to hold next/image and allow hover scale */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--transition-slow);
+}
+
+.card:hover .imageWrapper {
+  transform: scale(1.05);
+}
+
+/* Hover Info Overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(3, 3, 3, 0.9) 0%,
+    rgba(3, 3, 3, 0.4) 60%,
+    transparent 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+  transition: opacity var(--transition-normal);
+  z-index: 2;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+/* Overlay Content animation */
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  transform: translateY(20px);
+  transition: transform var(--transition-normal);
+}
+
+.card:hover .info {
+  transform: translateY(0);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cardTag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(var(--primary-hsl));
+}
+
+.cardTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.linkIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #030303;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: all var(--transition-normal);
+}
+
+.linkIcon:hover {
+  transform: scale(1.1) rotate(45deg);
+  background: linear-gradient(135deg, hsl(var(--primary-hsl)) 0%, hsl(var(--accent-hsl)) 100%);
+  color: #ffffff;
+}
+
+/* Decorative background glow */
+.decorBlob {
+  position: absolute;
+  bottom: -20%;
+  right: -20%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, hsl(var(--primary-hsl) / 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Responsive Rules */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .overlay {
+    padding: 1.5rem;
+    opacity: 1; /* Keep details visible on tablets & mobile */
+    background: linear-gradient(
+      to top,
+      rgba(3, 3, 3, 0.85) 0%,
+      rgba(3, 3, 3, 0.2) 60%,
+      transparent 100%
+    );
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  
+  .info {
+    transform: translateY(0);
+  }
+  
+  .cardTitle {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .filterList {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    justify-content: flex-start;
+    padding: 0.5rem;
+  }
+  
+  .filterBtn {
+    padding: 0.5rem 1.2rem;
+  }
+}
